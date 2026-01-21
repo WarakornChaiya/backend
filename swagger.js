@@ -1,0 +1,50 @@
+const swaggerJsdoc = require("swagger-jsdoc");
+const swaggerUi = require("swagger-ui-express");
+const path = require("path");
+
+const options = {
+  definition: {
+    openapi: "3.0.0",
+    info: {
+      title: "API สำหรับระบบจัดการผู้ใช้และการยืนยันตัวตน",
+      version: "2.0.0",
+      description: "API นี้ให้บริการฟังก์ชันการจัดการผู้ใช้และการยืนยันตัวตนด้วย JWT",
+    },
+    servers: [
+      {
+        url: "/",
+        description: "Current Server",
+      },
+      {
+        url: "http://localhost:3000",
+        description: "Local server",
+      },
+    ],
+
+    tags: [
+      { name: "Auth", description: "Auth" },
+      { name: "Users", description: "CRUD Users" },
+    ],
+
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+        },
+      },
+    },
+    security: [
+      {
+        bearerAuth: [],
+      },
+    ],
+  },
+
+  apis: [path.join(__dirname, "./routes/*.js")],
+};
+
+const specs = swaggerJsdoc(options);
+
+module.exports = { swaggerUi, specs };
